@@ -46,24 +46,10 @@ extension Chart.Column {
 
 extension Chart.Column: SVG.View {
     public var body: some SVG.View {
-        let scale = self.scale
         SVG.Document(
             svg(viewBox: .init(minX: 0, minY: 0, width: .quantized(Chart.rounded(frame.width)), height: .quantized(Chart.rounded(frame.height))))
         ) {
-            Chart.Axis(scale, frame: frame, edge: .leading)
-            SVG.g {
-                labels.indices.map { index in
-                    SVG.text(x: .quantized(Chart.rounded(frame.left + group * (Double(index) + 0.5))), y: .quantized(Chart.rounded(frame.lower + 18))) {
-                        labels[index]
-                    }
-                    .attribute("text-anchor", "middle")
-                    .attribute("style", Chart.Color.soft.fill)
-                }
-            }
-            .attribute("class", "labels")
-            series.indices.map { position in
-                Chart.Column.Run(column: self, position: position, scale: scale)
-            }
+            Chart.Column.Plot(column: self, scale: self.scale)
         }
         .attribute("role", "img")
         .attribute("font-size", "11")

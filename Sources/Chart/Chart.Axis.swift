@@ -17,7 +17,7 @@ extension Chart {
 extension Chart.Axis: SVG.View {
     public var body: some SVG.View {
         SVG.g {
-            scale.ticks.map { tick in Chart.Axis.Tick(axis: self, value: tick) }
+            Chart.Axis.Ticks(axis: self)
         }
         .attribute("class", "axis")
     }

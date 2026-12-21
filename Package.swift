@@ -15,6 +15,7 @@ let package = Package(
         .library(name: "Chart", targets: ["Chart"])
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/svg", branch: "main"),
         .package(url: "https://github.com/rule-codes/formatter", branch: "main", traits: ["Number"]),
     ],
@@ -22,6 +23,7 @@ let package = Package(
         .target(
             name: "Chart",
             dependencies: [
+                .product(name: "Byte", package: "byte"),
                 .product(name: "SVG", package: "svg"),
                 .product(name: "Formatter", package: "formatter"),
             ]

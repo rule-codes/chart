@@ -36,14 +36,10 @@ extension Chart.Bar {
 
 extension Chart.Bar: SVG.View {
     public var body: some SVG.View {
-        let scale = self.scale
         SVG.Document(
             svg(viewBox: .init(minX: 0, minY: 0, width: .quantized(Chart.rounded(frame.width)), height: .quantized(Chart.rounded(frame.height))))
         ) {
-            Chart.Axis(scale, frame: frame, edge: .bottom)
-            entries.indices.map { index in
-                Chart.Bar.Row(bar: self, index: index, scale: scale)
-            }
+            Chart.Bar.Plot(bar: self, scale: self.scale)
         }
         .attribute("role", "img")
         .attribute("font-size", "11")

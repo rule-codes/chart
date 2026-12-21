@@ -33,11 +33,16 @@ extension Chart.Scale {
     }
 
     public var ticks: [Double] {
-        let count = Int(((upper - lower) / step).rounded())
         let digits = Self.digits(of: step)
-        return (0...count).map { index in
-            Self.round(lower + Double(index) * step, digits: digits)
-        }
+        return (0..<tickCount).map { index in tick(index, digits: digits) }
+    }
+
+    var tickCount: Int {
+        Int(((upper - lower) / step).rounded()) + 1
+    }
+
+    func tick(_ index: Int, digits: Int) -> Double {
+        Self.round(lower + Double(index) * step, digits: digits)
     }
 
     public static func text(_ value: Double) -> String {
