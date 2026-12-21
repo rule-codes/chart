@@ -9,9 +9,14 @@ extension Chart {
         public let end: Double
 
         public init(covering values: [Double], from start: Double, to end: Double) {
-            let finite = values.filter(\.isFinite)
-            let least = min(0, finite.min() ?? 0)
-            let most = max(0, finite.max() ?? 0)
+            var extent = Extent()
+            extent.include(values)
+            self.init(extent: extent, from: start, to: end)
+        }
+
+        public init(extent: Extent, from start: Double, to end: Double) {
+            let least = extent.least
+            let most = extent.most
             let step = Self.step(spanning: most - least, ticks: 5)
             self.lower = (least / step).rounded(.down) * step
             self.upper = Swift.max(self.lower + step, (most / step).rounded(.up) * step)

@@ -11,7 +11,17 @@ extension Chart {
 }
 
 extension Chart.Color {
-    public var reference: String { "var(--\(rawValue), currentColor)" }
+    public var reference: String {
+        switch self {
+        case .ink: "var(--ink, currentColor)"
+        case .soft: "var(--soft, currentColor)"
+        case .faint: "var(--faint, currentColor)"
+        case .line: "var(--line, currentColor)"
+        case .accent: "var(--accent, currentColor)"
+        case .ok: "var(--ok, currentColor)"
+        case .warn: "var(--warn, currentColor)"
+        }
+    }
 }
 
 extension Chart.Color {

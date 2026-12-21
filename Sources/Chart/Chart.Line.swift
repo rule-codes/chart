@@ -23,12 +23,19 @@ extension Chart {
 
 extension Chart.Line {
     public var scale: Chart.Scale {
-        let values = series.flatMap(\.values) + (band.map { $0.lower + $0.upper } ?? [])
-        return Chart.Scale(covering: values, from: frame.lower, to: frame.upper)
+        var extent = Chart.Scale.Extent()
+        for series in series { extent.include(series.values) }
+        if let band {
+            extent.include(band.lower)
+            extent.include(band.upper)
+        }
+        return Chart.Scale(extent: extent, from: frame.lower, to: frame.upper)
     }
 
     public var count: Int {
-        ([labels.count] + series.map(\.values.count)).max() ?? 0
+        var count = labels.count
+        for series in series { count = max(count, series.values.count) }
+        return count
     }
 
     func x(_ index: Int) -> Double {

@@ -16,11 +16,15 @@ extension Chart {
 
 extension Chart.Column {
     public var scale: Chart.Scale {
-        Chart.Scale(covering: series.flatMap(\.values), from: frame.lower, to: frame.upper)
+        var extent = Chart.Scale.Extent()
+        for series in series { extent.include(series.values) }
+        return Chart.Scale(extent: extent, from: frame.lower, to: frame.upper)
     }
 
     public var count: Int {
-        ([labels.count] + series.map(\.values.count)).max() ?? 0
+        var count = labels.count
+        for series in series { count = max(count, series.values.count) }
+        return count
     }
 
     public var group: Double {

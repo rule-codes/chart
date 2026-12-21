@@ -20,7 +20,9 @@ extension Chart {
 
 extension Chart.Bar {
     public var scale: Chart.Scale {
-        Chart.Scale(covering: entries.map(\.value), from: frame.left, to: frame.right - 40)
+        var extent = Chart.Scale.Extent()
+        for entry in entries { extent.include(entry.value) }
+        return Chart.Scale(extent: extent, from: frame.left, to: frame.right - 40)
     }
 
     public var row: Double {
