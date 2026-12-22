@@ -8,12 +8,6 @@ extension Chart {
         public let start: Double
         public let end: Double
 
-        public init(covering values: [Double], from start: Double, to end: Double) {
-            var extent = Extent()
-            extent.include(values)
-            self.init(extent: extent, from: start, to: end)
-        }
-
         public init(extent: Extent, from start: Double, to end: Double) {
             let least = extent.least
             let most = extent.most

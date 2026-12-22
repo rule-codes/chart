@@ -6,7 +6,9 @@
     extension Allocations {
         @Test
         func `The body of an axis`() {
-            let axis = Chart.Axis(Chart.Scale(covering: [0, 12], from: 0, to: 100), frame: .init(), edge: .leading)
+            var extent = Chart.Scale.Extent()
+            extent.include(12)
+            let axis = Chart.Axis(Chart.Scale(extent: extent, from: 0, to: 100), frame: .init(), edge: .leading)
             Self.record("Chart.Axis.body", expected: 0) { Benchmark.consume(axis.body) }
         }
 

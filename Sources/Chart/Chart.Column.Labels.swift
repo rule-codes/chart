@@ -22,7 +22,7 @@ extension Chart.Column.Labels {
 }
 
 extension Chart.Column.Labels: SVG.View {
-    var body: Never { fatalError("Labels render their labels directly.") }
+    typealias Content = Never
 
     static func _render<Buffer: RangeReplaceableCollection>(
         _ svg: Self,

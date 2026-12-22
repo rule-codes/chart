@@ -18,7 +18,7 @@ extension Chart.Line.Labels {
 }
 
 extension Chart.Line.Labels: SVG.View {
-    var body: Never { fatalError("Labels render their labels directly.") }
+    typealias Content = Never
 
     static func _render<Buffer: RangeReplaceableCollection>(
         _ svg: Self,

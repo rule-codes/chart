@@ -9,7 +9,7 @@ extension Chart.Line {
 }
 
 extension Chart.Line.Plot: SVG.View {
-    var body: Never { fatalError("A plot renders its parts directly.") }
+    typealias Content = Never
 
     static func _render<Buffer: RangeReplaceableCollection>(
         _ svg: Self,

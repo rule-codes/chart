@@ -8,7 +8,7 @@ extension Chart.Axis {
 }
 
 extension Chart.Axis.Ticks: SVG.View {
-    var body: Never { fatalError("Ticks render their ticks directly.") }
+    typealias Content = Never
 
     static func _render<Buffer: RangeReplaceableCollection>(
         _ svg: Self,
