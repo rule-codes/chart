@@ -1,11 +1,42 @@
 # chart
 
-Use this package when you draw a chart from plain values as a static SVG, with no script. Start from `Chart`: `Chart.Line` draws one or more `Chart.Series` over labels, with an optional `Chart.Band` filled between a lower and an upper row of values; `Chart.Column` draws grouped vertical bars, one bar per series in each label's group; `Chart.Bar` draws one horizontal bar per `Chart.Entry`, with its label before it and its value after it. Each is an `SVG.View`: `String(Chart.Bar(entries: [Chart.Entry("open", 12)]))` gives the SVG document. `Chart.Scale` maps values to positions and chooses the ticks; `Chart.Axis` draws them as gridlines with their values. To put a chart inside an HTML page, use the `HTML.Drawing` view of html. If you only need SVG elements, use svg.
+Draws charts from plain values as static SVG, with no script: line, column and bar charts for a page.
 
-## Laws
+Class: composition.
 
-- Every mark carries a `title` element with its series' or entry's label and its value, so a browser shows them on hover.
-- Colours are the names of the page theme's palette (`Chart.Color`: ink, soft, faint, line, accent, ok, warn), written as CSS variables with `currentColor` as fallback, so a chart in a page follows its light and dark theme.
-- A value scale always includes zero and ends on whole steps of 1, 2 or 5 times a power of ten. A bar runs from zero to its value, also for a negative value.
-- Points of a line are spread evenly from the leading to the trailing edge of the plot; a single point is in the middle.
-- A band is drawn only when its lower and upper rows have at least two values each; extra values of the longer row are left out.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/chart", branch: "main")`
+- `.product(name: "Chart", package: "chart")`
+
+## Products
+
+- `Chart` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### Chart
+
+- `Chart` (enum)
+- `Chart.Axis` (struct)
+- `Chart.Axis.Edge` (enum)
+- `Chart.Band` (struct)
+- `Chart.Bar` (struct)
+- `Chart.Color` (enum)
+- `Chart.Column` (struct)
+- `Chart.Entry` (struct)
+- `Chart.Frame` (struct)
+- `Chart.Line` (struct)
+- `Chart.Scale` (struct)
+- `Chart.Scale.Extent` (struct)
+- `Chart.Series` (struct)
