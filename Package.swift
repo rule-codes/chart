@@ -18,6 +18,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/svg", branch: "main"),
         .package(url: "https://github.com/rule-codes/formatter", branch: "main", traits: ["Number"]),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
@@ -26,6 +27,7 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
                 .product(name: "SVG", package: "svg"),
                 .product(name: "Formatter", package: "formatter"),
+                .product(name: "Product Macro", package: "product"),
             ]
         ),
         .testTarget(

@@ -1,27 +1,14 @@
-extension Chart {
-    public struct Frame: Sendable, Hashable {
-        public var width: Double
-        public var height: Double
-        public var top: Double
-        public var trailing: Double
-        public var bottom: Double
-        public var leading: Double
+import Product_Macro
 
-        public init(
-            width: Double = 640,
-            height: Double = 240,
-            top: Double = 12,
-            trailing: Double = 16,
-            bottom: Double = 28,
-            leading: Double = 48
-        ) {
-            self.width = width
-            self.height = height
-            self.top = top
-            self.trailing = trailing
-            self.bottom = bottom
-            self.leading = leading
-        }
+extension Chart {
+    @Memberwise
+    public struct Frame: Sendable, Hashable {
+        public var width: Double = 640
+        public var height: Double = 240
+        public var top: Double = 12
+        public var trailing: Double = 16
+        public var bottom: Double = 28
+        public var leading: Double = 48
     }
 }
 
