@@ -101,11 +101,14 @@ extension Chart.Bar {
 extension Chart.Bar.Test.Unit {
     @Test
     func `Each entry is a bar with its value as a label`() {
-        let bar = Chart.Bar(entries: [
-            Chart.Entry("question readme-family", 67),
-            Chart.Entry("question toolchain", 9),
-            Chart.Entry("question lint", 5.5),
-        ])
+        let bar = Chart.Bar(
+            entries: [
+                Chart.Entry("question readme-family", 67),
+                Chart.Entry("question toolchain", 9),
+                Chart.Entry("question lint", 5.5),
+            ],
+            color: .ok
+        )
         let svg = String(bar)
         let rects = Mark.all("rect", in: svg)
         #expect(rects.count == 3)
@@ -114,6 +117,9 @@ extension Chart.Bar.Test.Unit {
         #expect(values.count == 3)
         for (index, entry) in bar.entries.enumerated() {
             let rect = rects[index]
+            #expect(abs((rect.number("y") ?? .nan) - (bar.frame.upper + bar.row * (Double(index) + 0.15))) < 0.02)
+            #expect(abs((rect.number("height") ?? .nan) - bar.row * 0.7) < 0.02)
+            #expect(rect.attributes["style"] == "fill:\(bar.color.reference)")
             #expect(abs((rect.number("x") ?? .nan) - scale(0)) < 0.02)
             #expect(abs((rect.number("width") ?? .nan) - (scale(entry.value) - scale(0))) < 0.02)
             #expect(rect.title == "\(entry.label): \(Chart.Scale.text(entry.value))")
