@@ -40,7 +40,7 @@ extension Chart.Column {
     }
 
     func label(_ index: Int) -> String {
-        labels.indices.contains(index) ? labels[index] : ""
+        index >= 0 && index < labels.count ? labels[index] : ""
     }
 }
 

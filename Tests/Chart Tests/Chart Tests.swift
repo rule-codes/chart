@@ -129,3 +129,276 @@ extension Chart.Bar.Test.Unit {
         #expect(Chart.Scale.text(67) == "67")
     }
 }
+
+extension Chart.Line.Test.Unit {
+    @Test
+    func `A line chart is exactly this SVG`() {
+        let line = Chart.Line(
+            labels: ["a", "b"],
+            series: [Chart.Series("s", [2, -1, 4])],
+            band: Chart.Band("gap", lower: [1, 2], upper: [3, 4, 5])
+        )
+        #expect(
+            String(line) == #"""
+                <svg role="img" font-size="11" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240">\#
+                <g class="axis">\#
+                <line style="stroke:var(--line, currentColor)" y2="212" x2="624" y1="212" x1="48"/>\#
+                <text text-anchor="end" style="fill:var(--soft, currentColor)" y="216" x="42">-2</text>\#
+                <line style="stroke:var(--soft, currentColor)" y2="162" x2="624" y1="162" x1="48"/>\#
+                <text text-anchor="end" style="fill:var(--soft, currentColor)" y="166" x="42">0</text>\#
+                <line style="stroke:var(--line, currentColor)" y2="112" x2="624" y1="112" x1="48"/>\#
+                <text text-anchor="end" style="fill:var(--soft, currentColor)" y="116" x="42">2</text>\#
+                <line style="stroke:var(--line, currentColor)" y2="62" x2="624" y1="62" x1="48"/>\#
+                <text text-anchor="end" style="fill:var(--soft, currentColor)" y="66" x="42">4</text>\#
+                <line style="stroke:var(--line, currentColor)" y2="12" x2="624" y1="12" x1="48"/>\#
+                <text text-anchor="end" style="fill:var(--soft, currentColor)" y="16" x="42">6</text>\#
+                </g><g class="labels">\#
+                <text text-anchor="middle" style="fill:var(--soft, currentColor)" y="230" x="48">a</text>\#
+                <text text-anchor="middle" style="fill:var(--soft, currentColor)" y="230" x="336">b</text>\#
+                </g><polygon class="band" style="fill:var(--faint, currentColor);fill-opacity:0.35;stroke:none" points="48,87 336,62 336,112 48,137"><title>gap</title></polygon>\#
+                <g class="series">\#
+                <polyline style="stroke:var(--accent, currentColor);stroke-width:2;fill:none" points="48,112 336,187 624,62"><title>s</title></polyline>\#
+                <circle style="fill:var(--accent, currentColor)" r="3" cy="112" cx="48"><title>s, a: 2</title></circle>\#
+                <circle style="fill:var(--accent, currentColor)" r="3" cy="187" cx="336"><title>s, b: -1</title></circle>\#
+                <circle style="fill:var(--accent, currentColor)" r="3" cy="62" cx="624"><title>s, : 4</title></circle>\#
+                </g></svg>
+                """#
+        )
+    }
+
+    @Test
+    func `A band of one point draws no area`() {
+        let line = Chart.Line(labels: ["a"], series: [], band: Chart.Band("gap", lower: [1], upper: [3]))
+        #expect(Mark.all("polygon", in: String(line)).isEmpty)
+        #expect(line.scale.upper >= 3)
+    }
+
+    @Test
+    func `A single point stands in the middle`() {
+        let line = Chart.Line(labels: ["a"], series: [Chart.Series("s", [3])])
+        #expect(line.count == 1)
+        #expect(Mark.all("circle", in: String(line)).map { $0.number("cx") } == [336])
+    }
+
+    @Test
+    func `The longest series sets the number of points`() {
+        let line = Chart.Line(labels: ["a"], series: [Chart.Series("s", [3, 4, 5]), Chart.Series("t", [3, 4])])
+        #expect(line.count == 3)
+        #expect(Chart.Line(labels: ["a", "b"], series: [Chart.Series("s", [3])]).count == 2)
+    }
+}
+
+extension Chart.Column.Test.Unit {
+    @Test
+    func `A column chart is exactly this SVG`() {
+        let column = Chart.Column(
+            labels: ["a", "b"],
+            series: [Chart.Series("s", [2, -1, 4]), Chart.Series("t", [1])]
+        )
+        #expect(
+            String(column) == #"""
+                <svg role="img" font-size="11" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240">\#
+                <g class="axis">\#
+                <line style="stroke:var(--line, currentColor)" y2="212" x2="624" y1="212" x1="48"/>\#
+                <text text-anchor="end" style="fill:var(--soft, currentColor)" y="216" x="42">-1</text>\#
+                <line style="stroke:var(--soft, currentColor)" y2="172" x2="624" y1="172" x1="48"/>\#
+                <text text-anchor="end" style="fill:var(--soft, currentColor)" y="176" x="42">0</text>\#
+                <line style="stroke:var(--line, currentColor)" y2="132" x2="624" y1="132" x1="48"/>\#
+                <text text-anchor="end" style="fill:var(--soft, currentColor)" y="136" x="42">1</text>\#
+                <line style="stroke:var(--line, currentColor)" y2="92" x2="624" y1="92" x1="48"/>\#
+                <text text-anchor="end" style="fill:var(--soft, currentColor)" y="96" x="42">2</text>\#
+                <line style="stroke:var(--line, currentColor)" y2="52" x2="624" y1="52" x1="48"/>\#
+                <text text-anchor="end" style="fill:var(--soft, currentColor)" y="56" x="42">3</text>\#
+                <line style="stroke:var(--line, currentColor)" y2="12" x2="624" y1="12" x1="48"/>\#
+                <text text-anchor="end" style="fill:var(--soft, currentColor)" y="16" x="42">4</text>\#
+                </g><g class="labels">\#
+                <text text-anchor="middle" style="fill:var(--soft, currentColor)" y="230" x="144">a</text>\#
+                <text text-anchor="middle" style="fill:var(--soft, currentColor)" y="230" x="336">b</text>\#
+                </g><g class="series">\#
+                <rect style="fill:var(--accent, currentColor)" height="80" width="76.8" y="92" x="67.19999999999999"><title>s, a: 2</title></rect>\#
+                <rect style="fill:var(--accent, currentColor)" height="40" width="76.80000000000001" y="172" x="259.20000000000005"><title>s, b: -1</title></rect>\#
+                <rect style="fill:var(--accent, currentColor)" height="160" width="76.80000000000001" y="12" x="451.20000000000005"><title>s, : 4</title></rect>\#
+                </g><g class="series">\#
+                <rect style="fill:var(--accent, currentColor)" height="40" width="76.80000000000001" y="132" x="144"><title>t, a: 1</title></rect>\#
+                </g></svg>
+                """#
+        )
+    }
+
+    @Test
+    func `The longest series sets the number of groups`() {
+        let column = Chart.Column(labels: ["a"], series: [Chart.Series("s", [3, 4, 5]), Chart.Series("t", [3, 4])])
+        #expect(column.count == 3)
+        #expect(Chart.Column(labels: ["a", "b"], series: [Chart.Series("s", [3])]).count == 2)
+    }
+
+    @Test
+    func `A chart without labels and series has one empty group`() {
+        let column = Chart.Column(labels: [], series: [])
+        #expect(column.count == 0)
+        #expect(column.group == 576)
+        #expect(abs(column.width - 460.8) < 1e-9)
+    }
+}
+
+extension Chart.Bar.Test.Unit {
+    @Test
+    func `A bar chart is exactly this SVG`() {
+        let bar = Chart.Bar(entries: [Chart.Entry("a", 2), Chart.Entry("b", -1)])
+        #expect(
+            String(bar) == #"""
+                <svg role="img" font-size="11" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240">\#
+                <g class="axis">\#
+                <line style="stroke:var(--line, currentColor)" y2="212" x2="120" y1="12" x1="120"/>\#
+                <text text-anchor="middle" style="fill:var(--soft, currentColor)" y="228" x="120">-1</text>\#
+                <line style="stroke:var(--soft, currentColor)" y2="212" x2="274.67" y1="12" x1="274.67"/>\#
+                <text text-anchor="middle" style="fill:var(--soft, currentColor)" y="228" x="274.67">0</text>\#
+                <line style="stroke:var(--line, currentColor)" y2="212" x2="429.33" y1="12" x1="429.33"/>\#
+                <text text-anchor="middle" style="fill:var(--soft, currentColor)" y="228" x="429.33">1</text>\#
+                <line style="stroke:var(--line, currentColor)" y2="212" x2="584" y1="12" x1="584"/>\#
+                <text text-anchor="middle" style="fill:var(--soft, currentColor)" y="228" x="584">2</text>\#
+                </g><g class="entry">\#
+                <text text-anchor="end" style="fill:var(--ink, currentColor)" y="66" x="114">a</text>\#
+                <rect style="fill:var(--accent, currentColor)" height="70" width="309.33" y="27" x="274.6700000000001"><title>a: 2</title></rect>\#
+                <text class="value" style="fill:var(--soft, currentColor)" y="66" x="588">2</text>\#
+                </g><g class="entry">\#
+                <text text-anchor="end" style="fill:var(--ink, currentColor)" y="166" x="114">b</text>\#
+                <rect style="fill:var(--accent, currentColor)" height="70" width="154.66999999999996" y="127" x="120"><title>b: -1</title></rect>\#
+                <text class="value" style="fill:var(--soft, currentColor)" y="166" x="278.67">-1</text>\#
+                </g></svg>
+                """#
+        )
+    }
+
+    @Test
+    func `A chart without entries has one empty row`() {
+        let bar = Chart.Bar(entries: [])
+        #expect(bar.row == 200)
+        #expect(Mark.all("rect", in: String(bar)).isEmpty)
+    }
+}
+
+extension Chart.Scale {
+    @Suite struct Test {
+        @Suite struct Unit {}
+        @Suite struct `Edge Case` {}
+    }
+}
+
+extension Chart.Scale.Test.Unit {
+    @Test(
+        arguments: [
+            (0, 0, [0, 1]),
+            (0, 1, [0, 0.2, 0.4, 0.6, 0.8, 1]),
+            (0, 5, [0, 1, 2, 3, 4, 5]),
+            (0, 10, [0, 2, 4, 6, 8, 10]),
+            (0, 12, [0, 5, 10, 15]),
+            (-3, 12, [-5, 0, 5, 10, 15]),
+            (0, 30, [0, 10, 20, 30]),
+            (0, 0.7, [0, 0.2, 0.4, 0.6, 0.8]),
+            (0, 1e-10, [0, 2e-11, 4e-11, 6e-11, 8e-11, 1e-10]),
+        ] as [(Double, Double, [Double])]
+    )
+    func `Ticks are round numbers around the values`(least: Double, most: Double, ticks: [Double]) {
+        let scale = Chart.Scale(least, most)
+        #expect(scale.ticks == ticks)
+        #expect(scale(scale.lower) == 0)
+        #expect(scale(scale.upper) == 100)
+    }
+
+    @Test
+    func `A negative zero is written as 0`() {
+        #expect(Chart.Scale.text(-0.0) == "0")
+    }
+
+    @Test
+    func `Values that are not finite leave the extent as it is`() {
+        var extent = Chart.Scale.Extent()
+        extent.include([3, .infinity, -2, -.infinity, .nan])
+        #expect(extent.least == -2)
+        #expect(extent.most == 3)
+    }
+}
+
+extension Chart.Scale.Test.`Edge Case` {
+    @Test(
+        arguments: [
+            (-1e308, 1e308),
+            (0, 1.7e308),
+            (-1.7e308, 0),
+            (-Double.greatestFiniteMagnitude, .greatestFiniteMagnitude),
+            (0, .leastNonzeroMagnitude),
+            (-.leastNonzeroMagnitude, 0),
+            (0, 1e-307),
+        ] as [(Double, Double)]
+    )
+    func `The largest and the smallest numbers have a scale`(least: Double, most: Double) {
+        let scale = Chart.Scale(least, most)
+        #expect(scale.step > 0)
+        #expect(scale.lower.isFinite)
+        #expect(scale.upper.isFinite)
+        #expect(scale.lower <= least)
+        #expect(scale.upper >= most)
+        #expect((2...12).contains(scale.ticks.count))
+        #expect(scale.ticks.contains(0))
+        #expect(scale.ticks.map { scale($0) }.allSatisfy { (-1e-9...100.000000001).contains($0) })
+        #expect(zip(scale.ticks, scale.ticks.dropFirst()).allSatisfy(<))
+        #expect(scale(least) >= 0)
+        #expect(scale(most) <= 100)
+        #expect(scale(least) < scale(most))
+    }
+
+    @Test
+    func `Zero is halfway between the two largest numbers`() {
+        let scale = Chart.Scale(-.greatestFiniteMagnitude, .greatestFiniteMagnitude)
+        #expect(scale(-.greatestFiniteMagnitude) == 0)
+        #expect(scale(0) == 50)
+        #expect(scale(.greatestFiniteMagnitude) == 100)
+    }
+}
+
+extension Chart.Scale {
+    fileprivate init(_ least: Double, _ most: Double) {
+        var extent = Extent()
+        extent.include([least, most])
+        self.init(extent: extent, from: 0, to: 100)
+    }
+}
+
+extension Chart.Color {
+    @Suite struct Test {
+        @Suite struct Unit {}
+    }
+}
+
+extension Chart.Color.Test.Unit {
+    @Test(arguments: Chart.Color.allCases)
+    func `A color is the page's variable of its name, else the current color`(color: Chart.Color) {
+        #expect(color.fill == "fill:var(--\(color.rawValue), currentColor)")
+        #expect(color.stroke == "stroke:var(--\(color.rawValue), currentColor)")
+    }
+}
+
+extension Chart.Frame {
+    @Suite struct Test {
+        @Suite struct Unit {}
+    }
+}
+
+extension Chart.Frame.Test.Unit {
+    @Test
+    func `The plot stands between the margins`() {
+        let frame = Chart.Frame(width: 100, height: 80, top: 5, trailing: 10, bottom: 15, leading: 20)
+        #expect(frame.left == 20)
+        #expect(frame.right == 90)
+        #expect(frame.upper == 5)
+        #expect(frame.lower == 65)
+    }
+
+    @Test
+    func `Margins larger than the frame leave an empty plot`() {
+        let frame = Chart.Frame(width: 10, height: 10, top: 12, trailing: 16, bottom: 28, leading: 48)
+        #expect(frame.right == frame.left)
+        #expect(frame.lower == frame.upper)
+    }
+}

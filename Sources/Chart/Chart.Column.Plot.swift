@@ -20,8 +20,8 @@ extension Chart.Column.Plot: SVG.View {
         Chart.Axis._render(axis, into: &buffer, context: &context)
         let labels = SVG.g { Chart.Column.Labels(column: svg.column) }.attribute("class", "labels")
         Swift.type(of: labels)._render(labels, into: &buffer, context: &context)
-        for position in svg.column.series.indices {
-            let run = Chart.Column.Run(column: svg.column, position: position, scale: svg.scale)
+        for (position, series) in svg.column.series.enumerated() {
+            let run = Chart.Column.Run(column: svg.column, series: series, position: position, scale: svg.scale)
             Chart.Column.Run._render(run, into: &buffer, context: &context)
         }
     }

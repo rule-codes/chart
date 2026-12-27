@@ -18,8 +18,8 @@ extension Chart.Bar.Plot: SVG.View {
     ) where Buffer.Element == Byte {
         let axis = Chart.Axis(svg.scale, frame: svg.bar.frame, edge: .bottom)
         Chart.Axis._render(axis, into: &buffer, context: &context)
-        for index in svg.bar.entries.indices {
-            let row = Chart.Bar.Row(bar: svg.bar, index: index, scale: svg.scale)
+        for (index, entry) in svg.bar.entries.enumerated() {
+            let row = Chart.Bar.Row(bar: svg.bar, entry: entry, index: index, scale: svg.scale)
             Chart.Bar.Row._render(row, into: &buffer, context: &context)
         }
     }

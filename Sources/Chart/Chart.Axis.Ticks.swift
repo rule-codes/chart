@@ -16,9 +16,9 @@ extension Chart.Axis.Ticks: SVG.View {
         context: inout SVG.Context
     ) where Buffer.Element == Byte {
         let scale = svg.axis.scale
-        let digits = Chart.Scale.digits(of: scale.step)
-        for index in 0..<scale.tickCount {
-            let tick = Chart.Axis.Tick(axis: svg.axis, value: scale.tick(index, digits: digits))
+        let factor = Chart.Scale.factor(of: scale.step)
+        for multiple in scale.multiples {
+            let tick = Chart.Axis.Tick(axis: svg.axis, value: scale.tick(multiple, factor: factor))
             Chart.Axis.Tick._render(tick, into: &buffer, context: &context)
         }
     }

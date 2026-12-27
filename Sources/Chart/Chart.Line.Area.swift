@@ -9,12 +9,17 @@ extension Chart.Line {
 }
 
 extension Chart.Line.Area {
-    var count: Int { min(band.lower.count, band.upper.count) }
-
     var vertices: [W3C.SVG.SVGGeometry.Point<2>] {
-        let upper = (0..<count).map { index in point(index, band.upper[index]) }
-        let lower = (0..<count).reversed().map { index in point(index, band.lower[index]) }
-        return upper + lower
+        var upper: [W3C.SVG.SVGGeometry.Point<2>] = []
+        var lower: [W3C.SVG.SVGGeometry.Point<2>] = []
+        upper.reserveCapacity(band.lower.count + band.upper.count)
+        lower.reserveCapacity(band.lower.count)
+        for (index, (least, most)) in zip(band.lower, band.upper).enumerated() {
+            upper.append(point(index, most))
+            lower.append(point(index, least))
+        }
+        upper.append(contentsOf: lower.reversed())
+        return upper
     }
 
     func point(_ index: Int, _ value: Double) -> W3C.SVG.SVGGeometry.Point<2> {
@@ -24,8 +29,8 @@ extension Chart.Line.Area {
 
 extension Chart.Line.Area: SVG.View {
     var body: some SVG.View {
-        if count > 1 {
-            let vertices = self.vertices
+        let vertices = self.vertices
+        if vertices.count > 2 {
             W3C.SVG.SVGGeometry.Polygon(vertices[0], vertices[1], vertices[2], remaining: Array(vertices.dropFirst(3))) {
                 SVG.title(band.label)
             }

@@ -3,6 +3,7 @@ import SVG
 extension Chart.Bar {
     struct Row: Sendable {
         let bar: Chart.Bar
+        let entry: Chart.Entry
         let index: Int
         let scale: Chart.Scale
     }
@@ -10,7 +11,6 @@ extension Chart.Bar {
 
 extension Chart.Bar.Row: SVG.View {
     var body: some SVG.View {
-        let entry = bar.entries[index]
         let start = scale(min(entry.value, 0))
         let end = scale(max(entry.value, 0))
         let top = bar.y(index)
