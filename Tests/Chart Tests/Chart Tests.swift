@@ -174,6 +174,17 @@ extension Chart.Line.Test.Unit {
     }
 
     @Test
+    func `The scale holds both edges of the band`() {
+        let line = Chart.Line(
+            labels: ["a", "b"],
+            series: [Chart.Series("s", [1, 2])],
+            band: Chart.Band("gap", lower: [-20, 0], upper: [2, 20])
+        )
+        #expect(line.scale.lower == -20)
+        #expect(line.scale.upper == 20)
+    }
+
+    @Test
     func `A single point stands in the middle`() {
         let line = Chart.Line(labels: ["a"], series: [Chart.Series("s", [3])])
         #expect(line.count == 1)
@@ -304,6 +315,18 @@ extension Chart.Scale.Test.Unit {
         #expect(scale.ticks == ticks)
         #expect(scale(scale.lower) == 0)
         #expect(scale(scale.upper) == 100)
+    }
+
+    @Test(arguments: [1, 7, 1234.5, 0.003, 6e-7, 9.9e15, 3e100])
+    func `Each tick is one step above the last, from the lower end to the upper`(size: Double) {
+        for part in stride(from: -1.0, through: 1, by: 0.0625) {
+            let scale = Chart.Scale(min(0, part * size), max(0, part * size, size / 3))
+            let ticks = scale.ticks
+            #expect(abs((ticks.last ?? .nan) - scale.upper) <= 1e-9 * scale.step)
+            for (index, tick) in ticks.enumerated() {
+                #expect(abs(tick - (scale.lower + Double(index) * scale.step)) <= 1e-9 * scale.step)
+            }
+        }
     }
 
     @Test
